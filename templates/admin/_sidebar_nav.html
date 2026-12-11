@@ -1,0 +1,22 @@
+<nav class="nav-list" aria-label="Điều hướng quản trị">
+    <button class="nav-item admin-menu-toggle" type="button" onclick="window.toggleAdminMenu()" title="Thu gọn hoặc mở rộng menu" aria-label="Thu gọn hoặc mở rộng menu" aria-expanded="true">
+        <i class="fa-solid fa-angles-left" aria-hidden="true"></i><span>Thu gọn menu</span>
+    </button>
+    {% set groups = namespace(current='') %}
+    {% for page in admin_visible_pages %}
+        {% if page.key == 'dashboard' %}{% set group = 'TỔNG QUAN' %}
+        {% elif page.key in ['orders', 'products'] %}{% set group = 'BÁN HÀNG' %}
+        {% elif page.key in ['customers', 'manufacturers', 'employees', 'vouchers'] %}{% set group = 'QUẢN LÝ' %}
+        {% else %}{% set group = 'PHÂN TÍCH' %}{% endif %}
+        {% if group != groups.current %}<small class="nav-section-label">{{ group }}</small>{% set groups.current = group %}{% endif %}
+    <a href="{{ page.href }}" class="nav-item {% if request.path == page.href or (page.key == 'orders' and request.path.startswith('/admin/order/')) %}active{% endif %}" title="{{ page.label }}" aria-label="{{ page.label }}">
+        <i class="fa-solid {{ page.icon }}" aria-hidden="true"></i><span>{{ page.label }}</span>
+    </a>
+    {% endfor %}
+    {% include 'admin/_temporary_nav.html' %}
+    <small class="nav-section-label nav-utility-label">TIỆN ÍCH</small>
+    <a href="/" class="nav-item guest-storefront-link" target="_blank" rel="noopener noreferrer"
+       title="Mở website ở tab mới để xem giao diện khách hàng" aria-label="Xem website với giao diện khách hàng">
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Xem cửa hàng</span>
+    </a>
+</nav>
